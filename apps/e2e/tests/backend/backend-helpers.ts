@@ -1218,7 +1218,7 @@ export namespace Project {
       method: "PATCH",
       body: { config_override_string: JSON.stringify(config) },
     });
-    expect(response.body).toMatchInlineSnapshot(`{}`);
+    expect(response.body).toMatchInlineSnapshot(`{ "success": true }`);
     expect(response.status).toBe(200);
   }
 }
@@ -1355,7 +1355,12 @@ export namespace User {
       accessType: "server",
       body: body ?? {},
     });
-    expect(createUserResponse.status).toBe(201);
+    expect(createUserResponse).toMatchObject({
+      status: 201,
+      body: {
+        id: expect.any(String),
+      },
+    });
     return {
       userId: createUserResponse.body.id,
     };
